@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Compatibility Checker - Veja se Roda Esses Jogos</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a1a1a, #333);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            text-align: center;
+            background: linear-gradient(135deg, #007bff, #0056b3);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 600px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        header h1::before {
+            content: "🎮 ";
+            font-size: 1.2em;
+            margin-right: 10px;
+        }
+        header p {
+            margin: 10px 0 0;
+            font-size: 1.2em;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+            max-width: 400px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        label {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        input {
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background: #fff;
+            color: #333;
+        }
+        button {
+            padding: 12px;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+        #clear-btn {
+            background: linear-gradient(135deg, #dc3545, #c82333);
+            margin-top: 10px;
+        }
+        #results {
+            margin-top: 30px;
+            width: 100%;
+            max-width: 600px;
+        }
+        .game {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+        }
+        .game:hover {
+            transform: translateY(-5px);
+        }
+        .compatible {
+            border-left: 5px solid #28a745;
+        }
+        .incompatible {
+            border-left: 5px solid #dc3545;
+        }
+        .game h3 {
+            margin: 0 0 10px;
+            display: flex;
+            align-items: center;
+        }
+        .game h3::before {
+            content: "🕹️ ";
+            margin-right: 10px;
+        }
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #ccc;
+            font-size: 0.9em;
+        }
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 2em;
+            }
+            form {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Game Compatibility Checker</h1>
+        <p>Veja se esses jogos rodam na sua máquina - Insira suas specs e confira!</p>
+    </header>
+
+    <section id="user-specs">
+        <h2>Suas Especificações</h2>
+        <form id="specs-form">
+            <label for="cpu">Processador (ex: Intel i5-10400):</label>
+            <input type="text" id="cpu" placeholder="Digite seu CPU" required>
+
+            <label for="ram">RAM (GB):</label>
+            <input type="number" id="ram" placeholder="Ex: 16" required>
+
+            <label for="gpu">Placa de Vídeo (ex: GTX 1660):</label>
+            <input type="text" id="gpu" placeholder="Digite sua GPU" required>
+
+            <label for="storage">Armazenamento (GB):</label>
+            <input type="number" id="storage" placeholder="Ex: 500" required>
+
+            <button type="submit">Verificar Jogos</button>
+            <button type="button" id="clear-btn">Limpar Resultados</button>
+        </form>
+    </section>
+
+    <section id="games-list">
+        <h2>Lista de Jogos</h2>
+        <div id="results"></div>
+    </section>
+
+    <footer>
+        <p>Feito com ❤️ para gamers iniciantes. Personalize e divirta-se!</p>
+    </footer>
+
+    <script>
+        document.getElementById('specs-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const userCpu = document.getElementById('cpu').value.toLowerCase();
+            const userRam = parseInt(document.getElementById('ram').value);
+            const userGpu = document.getElementById('gpu').value.toLowerCase();
+            const userStorage = parseInt(document.getElementById('storage').value);
+            
+            const games = [
+                {
+                    name: "Cyberpunk 2077",
+                    minCpu: "intel i5",
+                    minRam: 8,
+                    minGpu: "gtx 1060",
+                    minStorage: 70
+                },
+                {
+                    name: "The Witcher 3",
+                    minCpu: "intel i3",
+                    minRam: 6,
+                    minGpu: "gtx 660",
+                    minStorage: 35
+                },
+                {
+                    name: "FIFA 23",
+                    minCpu: "intel i5",
+                    minRam: 8,
+                    minGpu: "gtx 1050",
+                    minStorage: 50
+                },
+                {
+                    name: "Minecraft",
+                    minCpu: "intel i3",
+                    minRam: 4,
+                    minGpu: "integrada",
+                    minStorage: 1
+                }
+            ];
+            
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = '';
+            
+            games.forEach(game => {
+                const compatible = 
+                    userCpu.includes(game.minCpu.split(' ')[1]) && // Simples check para marca/modelo
+                    userRam >= game.minRam &&
+                    userGpu.includes(game.minGpu.split(' ')[1]) &&
+                    userStorage >= game.minStorage;
+                
+                const gameDiv = document.createElement('div');
+                gameDiv.className = `game ${compatible ? 'compatible' : 'incompatible'}`;
+                gameDiv.innerHTML = `
+                    <h3>${game.name}</h3>
+                    <p>Requisitos Mínimos: CPU ${game.minCpu}, RAM ${game.minRam}GB, GPU ${game.minGpu}, Armazenamento ${game.minStorage}GB</p>
+                    <p><strong>${compatible ? '✅ Roda!' : '❌ Não roda (atualize seu PC)'}</strong></p>
+                `;
+                resultsDiv.appendChild(gameDiv);
+            });
+        });
+
+        document.getElementById('clear-btn').addEventListener('click', function() {
+            document.getElementById('results').innerHTML = '';
+            document.getElementById('specs-form').reset();
+        });
+    </script>
+</body>
+</html>
